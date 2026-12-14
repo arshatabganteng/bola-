@@ -16,10 +16,10 @@
     <section class="feature-card"><div class="card-top"><span>01 / CONTROL THE PITCH</span><span>3D ENGINE</span></div><div class="pitch-art"><div class="pitch-circle"></div><div class="pitch-ball">●</div></div><div class="card-bottom"><b>YOUR GAME. YOUR WAY.</b><span>BUILD YOUR MOMENT</span></div></section>
   </main>
   <section id="hud" class="hud hidden">
-    <div class="scoreboard"><span>HOME</span><strong id="score">0 — 0</strong><span>AWAY</span><small id="clock">00:00</small></div>
+    <div class="match-hud"><div class="team-tag"><i class="team-dot home-dot"></i><span>HOME</span></div><strong id="score" class="score-value">0 — 0</strong><div class="team-tag"><i class="team-dot away-dot"></i><span>AWAY</span></div><div class="match-clock"><span class="live-indicator"></span><span id="clock">00:00</span></div></div>
     <div class="hud-top-right"><button id="cameraBtn" class="hud-btn">CAM: THIRD</button><button id="pauseBtn" class="hud-btn">Ⅱ</button></div>
-    <div class="controls-hint">WASD / JOYSTICK · SPACE SHOOT · E PASS · SHIFT SPRINT</div>
-    <div class="touch-controls"><div id="stick" class="stick"><div id="stickKnob"></div></div><div class="touch-actions"><button id="skillBtn">SKILL</button><button id="passBtn">PASS</button><button id="shootBtn">SHOOT</button><button id="sprintBtn">SPRINT</button></div></div>
+    <div class="controls-hint"><span>MOVE</span> WASD <b>·</b> <span>SHOOT</span> SPACE <b>·</b> <span>PASS</span> E <b>·</b> <span>SKILL</span> Q</div>
+    <div class="touch-controls"><div class="move-zone"><span class="control-caption">MOVE</span><div id="stick" class="stick"><div class="stick-ring"></div><div id="stickKnob"></div></div></div><div class="touch-actions"><button id="skillBtn" class="action-skill"><span>✦</span>SKILL</button><button id="passBtn" class="action-pass"><span>➤</span>PASS</button><button id="sprintBtn" class="action-sprint"><span>»</span>SPRINT</button><button id="shootBtn" class="action-shoot"><span>⚽</span>SHOOT</button></div></div>
   </section>
   <div id="pause" class="overlay hidden"><div class="pause-box"><p class="eyebrow">MATCH PAUSED</p><h2>TAKE A BREATHER.</h2><button id="resumeBtn" class="primary">RESUME MATCH</button><button id="exitBtn" class="secondary">BACK TO MENU</button></div></div>
   <div id="toast" class="toast"></div>
