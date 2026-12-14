@@ -4,15 +4,15 @@ let game=null, selectedMode='kickoff';
 function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
 function start(){ $('menu').classList.add('hidden');$('hud').classList.remove('hidden');$('pause').classList.add('hidden');if(!game)game=new Game(document.getElementById('game'),{onScore:s=>$('score').textContent=s,onTime:t=>$('clock').textContent=t,onToast:toast});game.start();game.setMode(selectedMode)}
 $('playBtn').addEventListener('click',()=>{selectedMode='kickoff';start()});
-document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{selectedMode=b.dataset.mode;$('modeNote').textContent=selectedMode==='career'?'CAREER MODE · PLAYER JOURNEY':'WORLD CUP · TOURNAMENT';toast(selectedMode==='career'?'Career prototype selected':'World Cup prototype selected');}));
+document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{selectedMode=button.dataset.mode;$('modeNote').textContent=selectedMode==='career'?'CAREER MODE · PLAYER JOURNEY':'WORLD CUP · TOURNAMENT';start();toast(selectedMode==='career'?'CAREER MODE — match dimulai!':'WORLD CUP — pertandingan dimulai!')}));
 $('cameraBtn').onclick=()=>{if(game){game.toggleCamera();$('cameraBtn').textContent='CAM: '+(game.cameraMode==='third'?'THIRD':'FIRST')}};
 $('pauseBtn').onclick=()=>{game?.pause();$('pause').classList.remove('hidden')};
 $('resumeBtn').onclick=()=>{$('pause').classList.add('hidden');game?.resume()};
 $('exitBtn').onclick=()=>{$('pause').classList.add('hidden');$('hud').classList.add('hidden');$('menu').classList.remove('hidden');game?.stop()};
 $('shootBtn').onclick=()=>game?.shoot();$('passBtn').onclick=()=>game?.pass();$('skillBtn').onclick=()=>game?.skill();$('sprintBtn').ontouchstart=e=>{e.preventDefault();game?.setSprint(true)};$('sprintBtn').ontouchend=()=>game?.setSprint(false);
 $('soundBtn').onclick=()=>toast('Audio ambience coming soon');
-const keys=new Set();window.addEventListener('keydown',e=>{keys.add(e.code);if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Space')game?.shoot();if(e.code==='KeyE')game?.pass();if(e.code==='KeyQ')game?.skill();if(e.code==='ShiftLeft'||e.code==='ShiftRight')game?.setSprint(true);if(e.code==='Escape'&&game?.running){game.pause();$('pause').classList.remove('hidden')}});
-window.addEventListener('keyup',e=>{keys.delete(e.code);if(e.code==='ShiftLeft'||e.code==='ShiftRight')game?.setSprint(false)});
+const keys=new Set();window.addEventListener('keydown',e=>{if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();keys.add(e.code);if(e.code==='Space')game?.shoot();if(e.code==='KeyE')game?.pass();if(e.code==='KeyQ')game?.skill();if(e.code==='ShiftLeft'||e.code==='ShiftRight')game?.setSprint(true);if(e.code==='Escape'&&game?.running){game.pause();$('pause').classList.remove('hidden')}});
+window.addEventListener('blur',()=>{keys.clear();game?.setKeyboard(0,0);game?.setSprint(false)});window.addEventListener('keyup',e=>{keys.delete(e.code);if(e.code==='ShiftLeft'||e.code==='ShiftRight')game?.setSprint(false)});
 const stick=$('stick'),knob=$('stickKnob');let pointer=null;
 stick.addEventListener('pointerdown',e=>{pointer=e.pointerId;stick.setPointerCapture(pointer);moveStick(e)});
 stick.addEventListener('pointermove',e=>{if(pointer===e.pointerId)moveStick(e)});
