@@ -17,10 +17,10 @@ Open `index.html` through a local web server (for example VS Code Live Server) o
 ## Included in this prototype
 - 3D pitch, goals, player and ball
 - Automatic close-control dribbling
-- Shooting, passing and skill-move feedback
+- Shooting, passing, skill-move feedback and basic goal detection / score updates
 - Third-person and first-person camera modes
 - Mobile touch controls
-- Kick-off screen plus Career / World Cup mode selection placeholders
+- Kick-off, Career and World Cup buttons launch a playable prototype match (career progression and tournament brackets are not implemented yet)
 
 Career progression, tournament brackets, licensed club/player likenesses, online multiplayer and advanced football physics are future development milestones. The player models and teams in this starter are original placeholders, not official licensed assets.
 
