@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#07130f"><title>BOLA — Football Experience</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+  <div id="game"></div>
+  <header class="topbar"><div class="brand"><span class="brand-mark">B</span><span>BOLA<span class="brand-sub"> FOOTBALL EXPERIENCE</span></span></div><div class="top-actions"><span class="live-dot"></span><span>TRAINING PITCH</span><button id="soundBtn" class="icon-btn">♪</button></div></header>
+  <main id="menu" class="menu">
+    <section class="hero"><p class="eyebrow">THE BEAUTIFUL GAME STARTS HERE</p><h1>OWN THE<br><em>GAME.</em></h1><p class="intro">Rasakan sepak bola dari sudut pandangmu sendiri. Kuasai bola, ciptakan ruang, dan cetak gol.</p>
+    <div class="menu-actions"><button id="playBtn" class="primary">▶ &nbsp; KICK OFF</button><button class="secondary" data-mode="career">CAREER MODE <span>↗</span></button><button class="secondary" data-mode="worldcup">WORLD CUP <span>↗</span></button></div>
+    <div class="mode-note" id="modeNote">QUICK MATCH · PRACTICE ARENA</div></section>
+    <section class="feature-card"><div class="card-top"><span>01 / CONTROL THE PITCH</span><span>3D ENGINE</span></div><div class="pitch-art"><div class="pitch-circle"></div><div class="pitch-ball">●</div></div><div class="card-bottom"><b>YOUR GAME. YOUR WAY.</b><span>BUILD YOUR MOMENT</span></div></section>
+  </main>
+  <section id="hud" class="hud hidden">
+    <div class="scoreboard"><span>HOME</span><strong id="score">0 — 0</strong><span>AWAY</span><small id="clock">00:00</small></div>
+    <div class="hud-top-right"><button id="cameraBtn" class="hud-btn">CAM: THIRD</button><button id="pauseBtn" class="hud-btn">Ⅱ</button></div>
+    <div class="controls-hint">WASD / JOYSTICK · SPACE SHOOT · E PASS · SHIFT SPRINT</div>
+    <div class="touch-controls"><div id="stick" class="stick"><div id="stickKnob"></div></div><div class="touch-actions"><button id="skillBtn">SKILL</button><button id="passBtn">PASS</button><button id="shootBtn">SHOOT</button><button id="sprintBtn">SPRINT</button></div></div>
+  </section>
+  <div id="pause" class="overlay hidden"><div class="pause-box"><p class="eyebrow">MATCH PAUSED</p><h2>TAKE A BREATHER.</h2><button id="resumeBtn" class="primary">RESUME MATCH</button><button id="exitBtn" class="secondary">BACK TO MENU</button></div></div>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="src/main.js"></script>
+</body></html>
